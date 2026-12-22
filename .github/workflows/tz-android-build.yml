@@ -6,8 +6,9 @@ on:
     branches:
       - codex/bootstrap-tz-android
       - main
+      - codex/tz-key-rotation-20261222
     tags:
-      - "1.0.11"
+      - "1.0.12"
 
 permissions:
   contents: write
@@ -153,7 +154,7 @@ jobs:
           mkdir -p "$output"
           apk="$(find TMessagesProj_AppStandalone/build/outputs/apk -type f -name '*.apk' -print -quit)"
           test -n "$apk"
-          cp "$apk" "$output/TZ-Android-1.0.11-no-google.apk"
+          cp "$apk" "$output/TZ-Android-1.0.12-no-google.apk"
 
       - name: Build FCM release APK
         shell: bash
@@ -178,10 +179,10 @@ jobs:
           output="$RUNNER_TEMP/tz-android-apk"
           apk="$(find TMessagesProj_AppStandalone/build/outputs/apk -type f -name '*.apk' -print -quit)"
           test -n "$apk"
-          cp "$apk" "$output/TZ-Android-1.0.11-fcm.apk"
+          cp "$apk" "$output/TZ-Android-1.0.12-fcm.apk"
           unzip -p "$apk" 'lib/*/libtmessages*.so' | strings > "$RUNNER_TEMP/tz-native-strings.txt"
           grep -Fq 'tztg.tianze8.cc' "$RUNNER_TEMP/tz-native-strings.txt"
-          grep -Fq 'MIIBCgKCAQEA7lyx4eQO/cyY9icmLgUQ2nxZ++xP+q1AQEfCRSvilbS72Qvyj/dJ' "$RUNNER_TEMP/tz-native-strings.txt"
+          grep -Fq 'MIIBCgKCAQEAomQLZZ4W78jsRlvCkiE/5qA6Dm/CnrxewaLwLG9RfysHrUXXeo35' "$RUNNER_TEMP/tz-native-strings.txt"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify \
             --verbose \
             --print-certs \
@@ -193,7 +194,7 @@ jobs:
       - name: Upload APK candidate
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: TZ-Android-1.0.11-dual
+          name: TZ-Android-1.0.12-dual
           path: ${{ runner.temp }}/tz-android-apk
           if-no-files-found: error
           retention-days: 14
@@ -208,5 +209,5 @@ jobs:
           gh release create "${GITHUB_REF_NAME}" "$RUNNER_TEMP"/tz-android-apk/* \
             --repo "$GITHUB_REPOSITORY" \
             --verify-tag \
-            --title "TZ Android 1.0.11" \
-            --notes "TZ Android 1.0.11：修复中低性能 Android 设备上聊天动画贴纸只显示空白轮廓的问题。帧缓存在后台生成时改用 RLottie 实时渲染，并增加可下载 WebP 缩略图兜底；继续提供私有签名的 no-google 与 FCM 两个 Full LTO APK。保留生产 DC2、gramsrv RSA、TL Layer 228、密码登录、简体中文默认语言及 tg.tianze8.cc App Links。"
+            --title "TZ Android 1.0.12" \
+            --notes "TZ Android 1.0.12 更新服务器公钥，保留原应用签名、DC2、域名及 FCM 和无 Google 服务两个版本。"

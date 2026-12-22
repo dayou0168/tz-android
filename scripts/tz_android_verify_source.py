@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 EXPECTED_UPSTREAM = "45ab8f4308496e1f01026a97fcdb0d58a5274474"
-EXPECTED_RSA_FRAGMENT = "MIIBCgKCAQEA7lyx4eQO/cyY9icmLgUQ2nxZ++xP+q1AQEfCRSvilbS72Qvyj/dJ"
+EXPECTED_RSA_FRAGMENT = "MIIBCgKCAQEAomQLZZ4W78jsRlvCkiE/5qA6Dm/CnrxewaLwLG9RfysHrUXXeo35"
 
 
 def require(condition: bool, message: str) -> None:
@@ -82,11 +82,11 @@ def main() -> None:
     datacenter = read("TMessagesProj/jni/tgnet/Datacenter.cpp")
     require(EXPECTED_RSA_FRAGMENT in handshake, "TZ RSA key is missing from Handshake.cpp")
     require(EXPECTED_RSA_FRAGMENT in datacenter, "TZ RSA key is missing from Datacenter.cpp")
-    require("0x9aad92cdbb09df34" in handshake, "TZ RSA fingerprint is missing")
+    require("0x28aa753deab92e0c" in handshake, "TZ RSA fingerprint is missing")
 
     properties = read("gradle.properties")
-    require("APP_VERSION_CODE=100011" in properties, "Unexpected TZ version code")
-    require("APP_VERSION_NAME=1.0.11" in properties, "Unexpected TZ version name")
+    require("APP_VERSION_CODE=100012" in properties, "Unexpected TZ version code")
+    require("APP_VERSION_NAME=1.0.12" in properties, "Unexpected TZ version name")
     require("APP_PACKAGE=com.tianze.tz" in properties, "Unexpected TZ package ID")
 
     strings = read("TMessagesProj/src/main/res/values/strings.xml")
@@ -242,7 +242,7 @@ def main() -> None:
     require(
         "TZ_ANDROID_GOOGLE_SERVICES_JSON_BASE64" in workflow
         and "-PTZ_GOOGLE_PUSH=true" in workflow
-        and "TZ-Android-1.0.11-fcm.apk" in workflow,
+        and "TZ-Android-1.0.12-fcm.apk" in workflow,
         "CI is not building the FCM Standalone variant",
     )
     require(
